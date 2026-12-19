@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birthday tapes</title>
+<meta name="claude:search" content="A birthday page with five cassette tapes in clear plastic cases, rendered in 3D. Drag the tapes or use the arrow keys to turn them. Each page opens one more tape; opened tapes play a video, the rest are frosted and locked. Milk-white panel inside a deep red frame with script and bitmap type. Also known as a cassette tape carousel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* Arc palette, type and spacing on frosted glass. Red frame above and below, one milk panel edge to edge whose tint follows the tape in front, and a coverflow of five cassette cases. */
+:root{
+  --bg:#fbf8f0; --bg-alt:#efe8d8; --blush:#e9d2cf; --ink:#3a1f1d; --label:#3a1f1db8; --ink-muted:#695a57; --brand:#8b0000; --on-brand:#fbf8f0;
+  --font-bit:"NeueBit",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --font-mono:"PP Neue Montreal Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --font-display:"Pinyon Script","Snell Roundhand","Apple Chancery","URW Chancery L",serif;
+  --font-serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --shadow-float:0 21.6px 54px 0 rgba(58,31,29,.18);
+  --n-dark:rgba(58,31,29,.15); --n-light:rgba(255,255,255,.95);
+  --raise:6px 6px 14px var(--n-dark),-6px -6px 14px var(--n-light);
+  --raise-sm:4px 4px 10px var(--n-dark),-4px -4px 10px var(--n-light);
+  --press:inset 4px 4px 9px var(--n-dark),inset -4px -4px 9px var(--n-light);
+  --glass:rgba(255,255,255,.34); --glass-line:rgba(255,255,255,.72);
+  --line:2px; --ease:ease; --d300:.3s; --frame:40px;
+  color-scheme:light;
+}
+@media (max-width:700px){:root{--frame:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0}
+body{box-sizing:border-box;padding:var(--frame) 0;background:var(--brand);color:var(--ink);font-family:var(--font-bit);font-weight:700;font-size:16px;line-height:24px}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.panel{position:relative;height:100%;min-height:560px;background:var(--bg);overflow:hidden}
+.bgwrap{position:absolute;inset:0;display:flex;flex-direction:column}
+.bgwrap>*{position:relative;z-index:1}
+.bgwrap>.star,.bgwrap>.orb,.bgwrap>.tint,.bgwrap>.flow{position:absolute;z-index:0}
+.tint{display:block;inset:0;background:var(--tint,#dcb3ad);opacity:.8;pointer-events:none}
+
+/* blurred colour behind everything, so the glass has something to blur */
+.orb{display:block;border-radius:50%;pointer-events:none;filter:blur(56px);animation:drift1 30s ease-in-out infinite alternate}
+.o1{top:-8%;left:-20%;width:72vmin;height:72vmin;background:var(--tint-pale,#f1dedb)}
+.o2{top:34%;right:-26%;width:66vmin;height:66vmin;background:var(--tint-deep,#b87975);opacity:.5;animation:drift2 38s ease-in-out infinite alternate}
+.o3{bottom:-16%;left:-12%;width:60vmin;height:60vmin;background:var(--tint-pale,#f1dedb);opacity:.85;animation:drift3 46s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5vmin,-4vmin) scale(1.1)}}
+@keyframes drift1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(16vmin,9vmin) scale(1.12)}100%{transform:translate(6vmin,20vmin) scale(.96)}}
+@keyframes drift2{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-18vmin,-10vmin) scale(1.1)}100%{transform:translate(-8vmin,12vmin) scale(1.04)}}
+@keyframes drift3{0%{transform:translate(0,0) scale(1)}50%{transform:translate(14vmin,-14vmin) scale(1.14)}100%{transform:translate(24vmin,-4vmin) scale(1)}}
+/* the colour field slowly turns, so the gradient keeps moving; far too slow to catch the eye */
+.flow{display:block;position:absolute;inset:-45%;z-index:0;pointer-events:none;will-change:transform;opacity:.48;animation:turn 110s linear infinite;
+  background:radial-gradient(34% 34% at 30% 36%,var(--tint-pale,#f1dedb) 0,transparent 72%),radial-gradient(30% 30% at 70% 64%,var(--tint-deep,#b87975) 0,transparent 72%),radial-gradient(26% 26% at 62% 22%,var(--tint-pale,#f1dedb) 0,transparent 72%)}
+.flow.b{opacity:.3;animation-duration:160s;animation-direction:reverse;
+  background:radial-gradient(32% 32% at 66% 40%,var(--tint-deep,#b87975) 0,transparent 72%),radial-gradient(28% 28% at 28% 70%,var(--tint-pale,#f1dedb) 0,transparent 72%)}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+/* decoration: blush stars at the panel edges */
+.star{display:block;background:var(--blush);pointer-events:none;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.s1{top:72px;left:4%;width:40px;height:40px}
+.s2{top:88px;right:5%;width:56px;height:56px}
+.s5{top:48px;left:24%;width:16px;height:16px}
+
+.top{display:flex;justify-content:flex-end;align-items:center;gap:16px;padding:16px 24px 0}
+.top p{margin:0}
+.mono{font-family:var(--font-mono);font-weight:500}
+.timecode{padding:4px 16px;border-radius:999px;background:var(--bg);box-shadow:var(--raise-sm);color:var(--label);font-size:14px;font-variant-numeric:tabular-nums}
+
+.intro{display:grid;justify-items:center;gap:8px;padding:24px 24px 0;text-align:center}
+.intro h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(56px,9vw,96px);line-height:1.05;color:var(--brand);text-shadow:0 2px 3px rgba(139,0,0,.16),0 8px 20px rgba(58,31,29,.2);text-wrap:balance}
+.script{font:inherit;color:inherit}
+.quote{margin:0;font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:20px;line-height:24px;color:var(--ink-muted)}
+.quote b{font-weight:inherit;color:var(--brand)}
+
+/* the WebGL stage: tapes float straight on the tinted glass */
+.shelf{flex:1;min-height:320px;display:flex}
+.lock{position:absolute;left:50%;top:50%;z-index:2;display:grid;justify-items:center;gap:12px;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);will-change:opacity,transform}
+.lock-disc{appearance:none;-webkit-appearance:none;position:relative;padding:0;font:inherit;cursor:default;pointer-events:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;color:var(--ink);background:rgba(251,248,240,.42);border:1px solid var(--glass-line,rgba(255,255,255,.7));-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:6px 6px 16px rgba(58,31,29,.22),-5px -5px 14px var(--n-light)}
+.lock.armed .lock-disc{pointer-events:auto;cursor:pointer;animation:nudge 2.4s ease-out infinite}
+.lock-disc:active{transform:scale(.94)}
+.lock-sh{transform-origin:8.5px 10.5px;transition:transform .6s cubic-bezier(.34,1.5,.5,1)}
+.lock.open .lock-sh{transform:translateY(-2.6px) rotate(-34deg)}
+.lock.open .lock-disc{animation:discpop .55s ease}
+.lock.open .lock-disc::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(139,0,0,.4);animation:ripple .95s ease-out forwards}
+.lock.fade{transition:opacity .45s ease,transform .45s ease}
+@keyframes nudge{0%{box-shadow:6px 6px 16px rgba(58,31,29,.22),-5px -5px 14px var(--n-light),0 0 0 0 rgba(139,0,0,.3)}70%,100%{box-shadow:6px 6px 16px rgba(58,31,29,.22),-5px -5px 14px var(--n-light),0 0 0 18px rgba(139,0,0,0)}}
+@keyframes discpop{0%{transform:scale(1)}30%{transform:scale(.9)}68%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes ripple{from{transform:scale(1);opacity:1}to{transform:scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lock-disc,.lock-sh,.lock-disc::after{animation:none!important;transition:none!important}}
+.tlabels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tlabels span{position:absolute;left:0;top:0;opacity:0;padding-bottom:14px;white-space:nowrap;font-family:var(--font-mono);font-weight:500;font-size:clamp(13px,3.6vw,15px);line-height:20px;letter-spacing:.04em;color:var(--ink);text-shadow:0 1px 8px rgba(251,248,240,.9);will-change:transform,opacity}
+html.no-gl .tlabels{display:none}
+.lock-text{padding:2px 16px;border-radius:999px;background:rgba(251,248,240,.62);border:1px solid var(--glass-line,rgba(255,255,255,.7));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:3px 3px 9px rgba(58,31,29,.18),-3px -3px 8px var(--n-light);font-family:var(--font-mono);font-weight:500;font-size:14px;line-height:24px;letter-spacing:.04em;color:var(--ink)}
+html.no-gl .lock{display:none}
+.stage{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.stage.dragging{cursor:grabbing!important}
+.stage:focus-visible{outline-offset:-8px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nogl{position:absolute;inset:0;display:none;place-items:center;margin:0;padding:24px;text-align:center}
+.stage.no-gl .nogl{display:grid}
+
+/* controls: only shown when 3D is not available. Raised pills that sink when pressed. */
+.controls{display:none;justify-items:center;gap:16px;padding:0 24px 24px}
+.row{display:flex;align-items:center;justify-content:center;gap:16px}
+.link{padding:8px 24px;background:var(--bg);border:0;border-radius:999px;box-shadow:var(--raise-sm);font-family:var(--font-mono);font-weight:500;font-size:16px;color:var(--ink);cursor:pointer;transition:box-shadow var(--d300) var(--ease)}
+.link:hover{box-shadow:var(--raise)}
+.link:active{box-shadow:var(--press)}
+.primary{padding:16px 32px;background:var(--brand);border:0;border-radius:999px;box-shadow:6px 6px 16px rgba(139,0,0,.32),-6px -6px 14px var(--n-light);font-family:var(--font-mono);font-weight:500;font-size:16px;color:var(--on-brand);cursor:pointer;transition:box-shadow var(--d300) var(--ease)}
+.primary:active{box-shadow:inset 4px 4px 10px rgba(0,0,0,.35),inset -3px -3px 8px rgba(255,255,255,.12)}
+.primary[aria-disabled="true"]{background:var(--bg);color:var(--ink-muted);box-shadow:var(--press);cursor:not-allowed}
+.meta{display:grid;justify-items:center;gap:4px;margin:0;font-family:var(--font-mono);font-weight:500;font-size:14px;line-height:24px;color:var(--label);text-align:center}
+.meta span{display:block}
+html.no-gl .controls{display:grid}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html.no-gl .sr{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;padding:0 16px 24px}
+@media (max-width:700px){
+  .row{flex-wrap:wrap;width:100%;justify-content:space-between}
+  .primary{order:-1;flex:1 0 100%}
+  .top,.intro,.controls{padding-inline:16px}
+  .s1,.s2{display:none}
+}
+
+/* player: a frosted glass window over a blurred copy of the page */
+.player{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:24px;overflow:hidden}
+.player::before{content:"";position:absolute;inset:0;background:rgba(251,248,240,.3);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}
+.player[hidden]{display:none}
+/* the window springs out of the tape that was pressed, squashing and stretching on the way, and drops back into it on close */
+.card.in{animation:pop .8s both}
+.card.out{animation:popout .26s ease-in both}
+@keyframes pop{
+  0%{transform:translate(var(--dx,0px),var(--dy,0px)) scale(.08);animation-timing-function:cubic-bezier(.25,.55,.35,1)}
+  44%{transform:translate(0,0) scale(1.1,.92);animation-timing-function:ease-in-out}
+  60%{transform:scale(.94,1.08);animation-timing-function:ease-in-out}
+  76%{transform:scale(1.03,.97);animation-timing-function:ease-in-out}
+  90%{transform:scale(.995,1.005);animation-timing-function:ease-out}
+  100%{transform:none}
+}
+@keyframes popout{
+  0%{transform:none}
+  30%{transform:scale(1.06,.95);animation-timing-function:ease-in}
+  100%{transform:translate(var(--dx,0px),var(--dy,0px)) scale(.08)}
+}
+.card:focus{outline:none}
+.card{--ar:1.7778;--reserve:304px;position:relative;display:grid;gap:16px;padding:16px;width:min(100%,960px,calc((100dvh - var(--reserve)) * var(--ar) + 36px));background:var(--glass);border:1px solid var(--glass-line);border-radius:28px;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:var(--shadow-float),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25)}
+@media (max-width:700px){.card{--reserve:240px;border-radius:24px}.player{padding:16px}}
+.bar{display:flex;justify-content:flex-end;align-items:center;gap:16px}
+.bar-l{display:flex;align-items:center;gap:16px}
+.bar h2{margin:0;font-family:var(--font-bit);font-weight:700;font-size:16px}
+.tag{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--brand);box-shadow:3px 3px 8px rgba(139,0,0,.3),-2px -2px 6px var(--n-light);color:var(--on-brand);font-family:var(--font-mono);font-weight:500;font-size:14px;line-height:1.3;text-transform:lowercase}
+.screen{position:relative;width:100%;aspect-ratio:var(--ar);background:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.55),0 8px 22px rgba(58,31,29,.2)}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--ink)}
+.nosignal{position:absolute;inset:0;display:none;align-content:center;justify-items:center;gap:8px;padding:16px;text-align:center}
+.screen.empty{background:rgba(251,248,240,.55);box-shadow:var(--press)}
+.screen.empty .nosignal{display:grid}
+.nosignal p{margin:0}
+.nosignal .t{font-size:24px;line-height:32px}
+.caption{margin:0;font-family:var(--font-serif);font-style:italic;font-weight:500;font-size:20px;line-height:24px;color:var(--ink-muted);text-align:center}
+</style>
+</head>
+<body>
+<main class="panel" id="panel">
+  <div class="bgwrap" id="bgwrap">
+    <i class="tint" aria-hidden="true"></i>
+    <i class="flow a" aria-hidden="true"></i>
+    <i class="flow b" aria-hidden="true"></i>
+    <i class="orb o1" aria-hidden="true"></i>
+    <i class="orb o2" aria-hidden="true"></i>
+    <i class="orb o3" aria-hidden="true"></i>
+    <i class="star s1" aria-hidden="true"></i>
+    <i class="star s2" aria-hidden="true"></i>
+    <i class="star s5" aria-hidden="true"></i>
+
+    <section class="intro">
+      <h1>Happy <span class="script">Birthday</span></h1>
+    </section>
+
+    <section class="shelf" aria-label="Video tapes">
+      <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Video tapes. Drag sideways to browse, or use the left and right arrow keys. Press Enter to open the tape in the middle.">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <div class="tlabels" id="tlabels" aria-hidden="true"></div>
+        <div class="lock" id="lock" aria-hidden="true">
+          <button class="lock-disc" id="lockBtn" type="button" tabindex="-1"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.6"/><g class="lock-sh"><path d="M8.5 10.5V7.6a3.5 3.5 0 0 1 7 0v2.9"/></g><circle cx="12" cy="15.2" r="1.1" fill="currentColor" stroke="none"/><path d="M12 16v1.8"/></svg></button>
+          <span class="lock-text" id="lockText">Locked</span>
+        </div>
+        <p class="nogl quote">The 3D view is not available on this device. Use back, next and play.</p>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <div class="row">
+        <button class="link" id="back" type="button">back</button>
+        <button class="primary" id="play" type="button">Play Tape 01</button>
+        <button class="link" id="next" type="button">next</button>
+      </div>
+    </footer>
+    <p class="meta sr" role="status" aria-live="polite"><span id="count">tape 1 of 5</span><span id="hint"></span></p>
+  </div>
+
+  <section class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+    <div class="card" id="card" tabindex="-1">
+      <div class="bar">
+        <h2 class="sr" id="ptitle">Tape 01</h2>
+        <button class="link" id="close" type="button">close</button>
+      </div>
+      <div class="screen empty" id="screen">
+        <video id="vid" playsinline controls preload="metadata" hidden></video>
+        <div class="nosignal">
+          <p class="t sr" id="nsTitle">Tape 01</p>
+          <p class="quote" id="nsMsg">Video <b>coming soon</b></p>
+        </div>
+      </div>
+      <p class="caption" id="caption" hidden></p>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  /* Per-site settings. stage: how far along the hunt this page is (1 to 5). Tape 1 is open on page 1; from page 2 on, the newest tape
+     starts locked and has to be unlocked with the lock button, the ones before it are open, the ones after it stay locked.
+     srcs: video URL per tape (only the open and unlockable ones). art: cover picture URL per tape. */
+  /*SITE*/
+  const SITE = {
+    stage: 4,
+    music: "../media/music.mp4",
+    srcs: ["../media/v1.mp4", "../media/v2.mp4", "../media/v3.mp4", "../media/v4.mp4", ""],
+    art: ["", "", "", "", ""]
+  };
+  /*END SITE*/
+  const NAMES = ["Keypad", "Vending machine", "Elevator", "Hallway", "Door"];
+  const STAGE = Math.max(1, Math.min(5, SITE.stage | 0));
+  const KEY = "birthday-tapes-unlocked-" + STAGE;
+  let savedOpen = false;
+  try { savedOpen = localStorage.getItem(KEY) === "1"; } catch (_) { /* storage can be off; it only means the lock shows again */ }
+  const CONFIG = {
+    music: SITE.music,                       /* background music; it pauses while a tape's video plays */
+    tapes: NAMES.map((name, i) => {
+      const pending = STAGE >= 2 && i === STAGE - 1;
+      return { title: name, src: SITE.srcs[i] || "", art: SITE.art[i] || "", caption: "",
+               pending, locked: pending ? !savedOpen : i >= Math.max(1, STAGE - 1) };
+    })
+  };
+
+  const N = CONFIG.tapes.length;
+  const DEFAULT_HINT = "Drag or use the arrow keys to browse the tapes";
+  const $ = id => document.getElementById(id);
+  const mod = (n, m) => ((n % m) + m) % m;
+  const pad = n => String(n).padStart(2, "0");
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const stage = $("stage"), canvas = $("gl"), bgwrap = $("bgwrap");
+  const playBtn = $("play"), backBtn = $("back"), nextBtn = $("next");
+  const countEl = $("count"), hintEl = $("hint"), panel = $("panel");
+  const player = $("player"), card = $("card"), screenEl = $("screen"), vid = $("vid");
+  const ptitle = $("ptitle"), nsTitle = $("nsTitle"), nsMsg = $("nsMsg"), captionEl = $("caption"), closeBtn = $("close");
+
+  hintEl.textContent = DEFAULT_HINT;
+
+  /* Background tint per tape, as [r,g,b]. Replaced by the average colour of a tape's cover picture once it has one. Built from the milk, blush and brand colours. */
+  const TINTS = [[220, 179, 173], [233, 210, 207], [215, 206, 193], [191, 116, 114], [189, 165, 163]];
+  const tintOf = i => TINTS[i % TINTS.length];
+
+  /* ================= 3D: clear cassette cases ================= */
+  /* units: 1.0 = 100 mm. Case 70 x 112 x 15 mm, cassette 100 x 64 x 9.6 mm lying lengthwise in the case. */
+  const CW = 0.70, CH = 1.12, CD = 0.15, PT = 0.013;
+  const tapes = [];          // { group, hubs, art, lift, shakeAt }
+  const hitBoxes = [];
+  let GL = null;
+
+  function initGL() {
+    const T = window.THREE;
+    if (!T) return null;
+    T.ColorManagement.legacyMode = false;
+    let renderer;
+    try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: "high-performance" }); }
+    catch (e) { return null; }
+    if (!renderer.getContext()) return null;
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(24, 1, 1, 14);
+    camera.position.set(0, 0.28, 3.4);
+    camera.lookAt(0, -0.03, 0);
+
+    /* seeded random so every load looks the same */
+    const rng = (a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(20261219);
+
+    /* ---- studio environment: soft boxes that the plastic reflects ---- */
+    function makeEnv() {
+      const s = new T.Scene();
+      const room = new T.Mesh(new T.BoxGeometry(16, 16, 16), new T.MeshBasicMaterial({ color: new T.Color(0.12, 0.125, 0.14), side: T.BackSide }));
+      s.add(room);
+      const panel = (w, h, pos, rot, k, col) => {
+        const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(col[0] * k, col[1] * k, col[2] * k), side: T.DoubleSide }));
+        m.position.set(pos[0], pos[1], pos[2]); m.rotation.set(rot[0], rot[1], rot[2]); s.add(m);
+      };
+      panel(8, 4, [0, 7.8, 1], [Math.PI / 2, 0, 0], 9, [1, 0.97, 0.93]);            // top soft box
+      panel(1.6, 11, [-7.8, 0, 1], [0, Math.PI / 2, 0], 7, [0.9, 0.96, 1]);          // left strip, cool
+      panel(1.2, 11, [7.8, 0, 1], [0, -Math.PI / 2, 0], 5, [1, 0.93, 0.85]);         // right strip, warm
+      panel(10, 7, [0, 0.5, 7.8], [0, Math.PI, 0], 1.3, [1, 1, 1]);                  // broad fill behind the viewer
+      panel(0.9, 12, [1.5, 0, 7.6], [0, Math.PI, 0.55], 6, [1, 1, 1]);               // diagonal streak
+      panel(0.35, 12, [-2.8, 0, 7.6], [0, Math.PI, 0.55], 4, [1, 1, 1]);             // thin second streak
+      panel(7, 3, [0, 2.5, -7.8], [0, 0, 0], 3, [1, 0.95, 0.9]);                     // back light
+      const pm = new T.PMREMGenerator(renderer);
+      const rt = pm.fromScene(s, 0.015);
+      pm.dispose();
+      return rt.texture;
+    }
+    const envTex = makeEnv();
+    scene.environment = envTex;
+    const key = new T.DirectionalLight(0xffffff, 1.1);
+    key.position.set(1.5, 3, 4);
+    scene.add(key, new T.HemisphereLight(0xffffff, 0x6b5050, 0.35));
+
+    /* ---- geometry helpers ---- */
+    function smooth(geo, deg) {
+      const g = geo.index ? geo.toNonIndexed() : geo;
+      const pos = g.attributes.position, n = pos.count, cosT = Math.cos(deg * Math.PI / 180);
+      const area = new Float32Array(n * 3), unit = new Float32Array(n * 3);
+      const a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), u = new T.Vector3(), v = new T.Vector3();
+      const key = i => Math.round(pos.getX(i) * 1e4) + "," + Math.round(pos.getY(i) * 1e4) + "," + Math.round(pos.getZ(i) * 1e4);
+      const buckets = new Map();
+      for (let i = 0; i < n; i += 3) {
+        a.fromBufferAttribute(pos, i); b.fromBufferAttribute(pos, i + 1); c.fromBufferAttribute(pos, i + 2);
+        u.subVectors(b, a); v.subVectors(c, a); u.cross(v);
+        const l = u.length() || 1;
+        for (let k = 0; k < 3; k++) { area[(i + k) * 3] = u.x; area[(i + k) * 3 + 1] = u.y; area[(i + k) * 3 + 2] = u.z; unit[(i + k) * 3] = u.x / l; unit[(i + k) * 3 + 1] = u.y / l; unit[(i + k) * 3 + 2] = u.z / l; }
+        for (let k = 0; k < 3; k++) { const kk = key(i + k); (buckets.get(kk) || buckets.set(kk, []).get(kk)).push(i); }
+      }
+      const out = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        const tri = i - (i % 3);
+        let sx = 0, sy = 0, sz = 0;
+        for (const f of buckets.get(key(i))) {
+          const d = unit[tri * 3] * unit[f * 3] + unit[tri * 3 + 1] * unit[f * 3 + 1] + unit[tri * 3 + 2] * unit[f * 3 + 2];
+          if (d > cosT) { sx += area[f * 3]; sy += area[f * 3 + 1]; sz += area[f * 3 + 2]; }
+        }
+        const l = Math.hypot(sx, sy, sz) || 1;
+        out[i * 3] = sx / l; out[i * 3 + 1] = sy / l; out[i * 3 + 2] = sz / l;
+      }
+      g.setAttribute("normal", new T.BufferAttribute(out, 3));
+      return g;
+    }
+    function rrPath(p, x0, y0, x1, y1, r) {
+      p.moveTo(x0 + r, y0); p.lineTo(x1 - r, y0); p.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false);
+      p.lineTo(x1, y1 - r); p.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false);
+      p.lineTo(x0 + r, y1); p.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false);
+      p.lineTo(x0, y0 + r); p.absarc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, false);
+      return p;
+    }
+    function roundedBox(w, h, d, r, b) {
+      const sw = w - 2 * b, sh = h - 2 * b, rr = Math.max(r - b, 0.001);
+      const s = rrPath(new T.Shape(), -sw / 2, -sh / 2, sw / 2, sh / 2, Math.min(rr, sw / 2 - 1e-4, sh / 2 - 1e-4));
+      const depth = Math.max(d - 2 * b, 0.0005);
+      const g = new T.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 10 });
+      g.translate(0, 0, -depth / 2);
+      return smooth(g, 55);
+    }
+    /* a rim that follows the rounded outline: wall t on top/bottom/right, tl on the hinge side */
+    function rimRing(x0, y0, x1, y1, r, t, tl, z0, z1, b) {
+      const outer = rrPath(new T.Shape(), x0 + b, y0 + b, x1 - b, y1 - b, r - b);
+      const rh = Math.max(r - t, 0.012) + b;
+      outer.holes.push(rrPath(new T.Path(), x0 + tl - b, y0 + t - b, x1 - t + b, y1 - t + b, rh));
+      const depth = Math.max(z1 - z0 - 2 * b, 0.0005);
+      const g = new T.ExtrudeGeometry(outer, { depth, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 2, curveSegments: 14 });
+      g.translate(0, 0, z0 + b);
+      return smooth(g, 55);
+    }
+    const flat = (shape, depth) => depth
+      ? new T.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 20 })
+      : new T.ShapeGeometry(shape, 20);
+
+    /* ---- plastic: haze (edges darken), reflections (soft boxes), scratches ---- */
+    function scratchTexture(base) {
+      const c = document.createElement("canvas"); c.width = c.height = 512;
+      const g = c.getContext("2d"), b = Math.round(base * 255);
+      g.fillStyle = `rgb(${b},${b},${b})`; g.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 16; i++) {                                    // smudges
+        const x = rng() * 512, y = rng() * 512, r = 40 + rng() * 90, gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, `rgba(255,255,255,${0.03 + rng() * 0.05})`); gr.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      g.lineCap = "round";
+      for (let i = 0; i < 120; i++) {                                    // fine scratches
+        const x = rng() * 512, y = rng() * 512, len = 14 + rng() * 150, ang = (rng() < 0.7 ? -0.5 : 1.1) + (rng() - 0.5) * 0.7;
+        g.strokeStyle = `rgba(255,255,255,${0.04 + rng() * 0.12})`; g.lineWidth = 0.5 + rng() * 0.7;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len); g.stroke();
+      }
+      const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; return t;
+    }
+    const HAZE_VS = "varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}";
+    const HAZE_FS = "uniform vec3 uColor;uniform float uBase;uniform float uEdge;varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2);gl_FragColor=vec4(uColor,clamp(uBase+uEdge*f,0.0,1.0));}";
+    function glassMats(frosted) {
+      const haze = new T.ShaderMaterial({
+        vertexShader: HAZE_VS, fragmentShader: HAZE_FS, transparent: true, depthWrite: false,
+        uniforms: {
+          uColor: { value: frosted ? new T.Vector3(0.68, 0.65, 0.66) : new T.Vector3(0.10, 0.11, 0.13) },
+          uBase: { value: frosted ? 0.10 : 0.03 }, uEdge: { value: frosted ? 0.32 : 0.7 }
+        }
+      });
+      const refl = new T.MeshStandardMaterial({
+        color: 0x000000, metalness: 0, roughness: 1, roughnessMap: scratchTexture(frosted ? 0.3 : 0.05),
+        envMap: envTex, envMapIntensity: frosted ? 0.15 : 0.11, transparent: true, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.SrcAlphaFactor, blendDst: T.OneFactor, blendSrcAlpha: T.ZeroFactor, blendDstAlpha: T.OneFactor, depthWrite: false, side: T.DoubleSide
+      });
+      return { haze, refl };
+    }
+    const GLASS = { clear: glassMats(false), frosted: glassMats(true) };
+
+    /* ---- case parts: [w, h, d, corner, bevel, x, y, z] ---- */
+    const RC = 0.05;                                                                          // corner radius of the case
+    const ZI = CD / 2 - PT;                                                                   // inner face of the plates
+    const PARTS = [
+      { geo: roundedBox(CW, CH, PT, RC, 0.004), pos: [0, 0, CD / 2 - PT / 2] },                // front plate
+      { geo: roundedBox(CW, CH, PT, RC, 0.004), pos: [0, 0, -CD / 2 + PT / 2] },               // back plate
+      { geo: rimRing(-CW / 2, -CH / 2, CW / 2, CH / 2, RC, PT, 0.022, 0.004, ZI, 0.003), pos: [0, 0, 0] },        // rim, lid half
+      { geo: rimRing(-CW / 2, -CH / 2 + 0.003, CW / 2 - 0.003, CH / 2 - 0.003, RC - 0.003, PT, 0.022, -ZI, -0.004, 0.003), pos: [0, 0, 0] }, // rim, tray half
+      { geo: roundedBox(0.022, CH - 2 * RC, 0.008, 0.004, 0.003), pos: [-CW / 2 + 0.011, 0, 0] } // hinge across the seam
+    ];
+
+    /* ---- cassette ---- */
+    const CL = 1.004, CS = 0.638, CT = 0.096;
+    const bodyGeo = roundedBox(CL, CS, CT, 0.016, 0.007);
+    const labelShape = rrPath(new T.Shape(), -0.45, -0.06, 0.45, 0.30, 0.012);
+    labelShape.holes.push(rrPath(new T.Path(), -0.305, 0.06, 0.305, 0.20, 0.02));
+    const labelGeo = flat(labelShape);
+    const winGeo = flat(rrPath(new T.Shape(), -0.305, 0.06, 0.305, 0.20, 0.02));
+    const discL = new T.CircleGeometry(0.158, 48), discR = new T.CircleGeometry(0.112, 48);
+    const hubShape = new T.Shape(); hubShape.absarc(0, 0, 0.060, 0, Math.PI * 2, false);
+    const hole = new T.Path(), RO = 0.040, RI = 0.026, HA = 0.19;
+    hole.moveTo(RO * Math.cos(HA), RO * Math.sin(HA));
+    for (let k = 0; k < 6; k++) {
+      const a0 = k * Math.PI / 3, a1 = (k + 1) * Math.PI / 3;
+      hole.absarc(0, 0, RO, a0 + HA, a1 - HA, false);
+      hole.lineTo(RI * Math.cos(a1 - HA), RI * Math.sin(a1 - HA));
+      hole.absarc(0, 0, RI, a1 - HA, a1 + HA, false);
+      hole.lineTo(RO * Math.cos(a1 + HA), RO * Math.sin(a1 + HA));
+    }
+    hubShape.holes.push(hole);
+    const hubGeo = flat(hubShape, 0.008);
+    const trapShape = new T.Shape(); trapShape.moveTo(-0.40, -0.318); trapShape.lineTo(0.40, -0.318); trapShape.lineTo(0.335, -0.085); trapShape.lineTo(-0.335, -0.085); trapShape.closePath();
+    const trapGeo = flat(trapShape);
+    const padGeo = flat(rrPath(new T.Shape(), -0.07, 0.105, 0.07, 0.155, 0.01));
+    const slotGeo = flat(rrPath(new T.Shape(), -0.11, -0.318, 0.11, -0.265, 0.008));
+    const holeGeo = new T.CircleGeometry(0.016, 20), screwGeo = new T.CircleGeometry(0.013, 20);
+    const glassPlate = flat(rrPath(new T.Shape(), -0.305, 0.06, 0.305, 0.20, 0.02));
+
+    const sharedMat = {
+      pack: new T.MeshStandardMaterial({ color: "#3a2418", roughness: 0.42, metalness: 0.12 }),
+      hub: new T.MeshStandardMaterial({ color: "#efebe2", roughness: 0.34 }),
+      dark: new T.MeshStandardMaterial({ color: "#120e0d", roughness: 0.35 }),
+      pad: new T.MeshStandardMaterial({ color: "#a79a86", roughness: 0.32, metalness: 0.7 }),
+      screw: new T.MeshStandardMaterial({ color: "#8c857e", roughness: 0.4, metalness: 0.5 })
+    };
+    function buildFace(mats, hubs) {
+      const f = new T.Group(), at = (m, z) => { m.position.z = z; f.add(m); return m; };
+      at(new T.Mesh(trapGeo, mats.trap), 0.0006);
+      at(new T.Mesh(slotGeo, sharedMat.dark), 0.0014);
+      [-0.30, 0.30].forEach(x => { const h = at(new T.Mesh(holeGeo, sharedMat.dark), 0.0014); h.position.set(x, -0.29, 0.0014); });
+      at(new T.Mesh(winGeo, sharedMat.dark), 0.001);
+      const dl = at(new T.Mesh(discL, sharedMat.pack), 0.003); dl.position.x = -0.2; dl.position.y = 0.13;
+      const dr = at(new T.Mesh(discR, sharedMat.pack), 0.003); dr.position.x = 0.2; dr.position.y = 0.13;
+      at(new T.Mesh(labelGeo, mats.label), 0.0062);
+      at(new T.Mesh(padGeo, sharedMat.pad), 0.0045);
+      [-0.2, 0.2].forEach(x => {
+        const h = new T.Mesh(hubGeo, sharedMat.hub); h.position.set(x, 0.13, 0.0035); f.add(h); hubs.push(h);
+      });
+      at(new T.Mesh(glassPlate, GLASS.clear.refl), 0.0128);
+      [[-0.468, 0.268], [0.468, 0.268], [-0.468, -0.27], [0.468, -0.27]].forEach(p => {
+        const s = at(new T.Mesh(screwGeo, sharedMat.screw), 0.0066); s.position.set(p[0], p[1], 0.0066);
+      });
+      return f;
+    }
+    function buildCassette(locked) {
+      const mats = {
+        shell: new T.MeshPhysicalMaterial({ color: locked ? "#2e2a28" : "#554d48", roughness: 0.3, clearcoat: 0.9, clearcoatRoughness: 0.14, envMapIntensity: 1.1 }),
+        label: new T.MeshStandardMaterial({ color: locked ? "#8d8680" : "#8b0000", roughness: 0.55, envMapIntensity: 0.8 }),
+        trap: new T.MeshStandardMaterial({ color: locked ? "#1f1c1b" : "#2c2724", roughness: 0.36, metalness: 0.05 })
+      };
+      const g = new T.Group(), hubs = [];
+      g.add(new T.Mesh(bodyGeo, mats.shell));
+      const front = buildFace(mats, hubs); front.position.z = CT / 2; g.add(front);
+      const back = buildFace(mats, hubs); back.rotation.y = Math.PI; back.position.z = -CT / 2; g.add(back);
+      g.rotation.z = -Math.PI / 2;
+      return { group: g, hubs, mats };
+    }
+
+    /* ---- shadow under each case ---- */
+    const shadowTex = (() => {
+      const c = document.createElement("canvas"); c.width = c.height = 128;
+      const g = c.getContext("2d"), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, "rgba(58,31,29,0.42)"); gr.addColorStop(1, "rgba(58,31,29,0)");
+      g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+      const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
+    })();
+    const shadowGeo = new T.PlaneGeometry(1.0, 0.34), shadowMat = new T.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false });
+    const scrimGeo = new T.ShapeGeometry(rrPath(new T.Shape(), -(CW + 0.01) / 2, -(CH + 0.01) / 2, (CW + 0.01) / 2, (CH + 0.01) / 2, RC + 0.005), 14), artGeo = new T.PlaneGeometry(0.664, 1.074), loader = new T.TextureLoader();
+    const hitMat = new T.MeshBasicMaterial({ visible: false }), hitGeo = new T.BoxGeometry(CW, CH, CD);
+
+    const tiltG = new T.Group(), ringG = new T.Group(); tiltG.add(ringG); scene.add(tiltG);
+    CONFIG.tapes.forEach((t, i) => {
+      const grp = new T.Group(), body = new T.Group(), gm = t.pending && t.locked ? glassMats(true) : (t.locked ? GLASS.frosted : GLASS.clear);   // the tape that unlocks gets glass of its own
+      PARTS.forEach(p => {
+        const h = new T.Mesh(p.geo, gm.haze), r = new T.Mesh(p.geo, gm.refl);
+        h.position.set(p.pos[0], p.pos[1], p.pos[2]); r.position.copy(h.position);
+        h.renderOrder = 2; r.renderOrder = 3; body.add(h, r);
+      });
+      const cass = buildCassette(!!t.locked); body.add(cass.group);
+      const art = new T.Mesh(artGeo, new T.MeshStandardMaterial({ roughness: 0.6, side: T.DoubleSide, envMapIntensity: 0.7 }));
+      art.position.z = 0.0594; art.visible = false; body.add(art);
+      if (t.art) loader.load(t.art, tex => {
+        tex.encoding = T.sRGBEncoding; art.material.map = tex; art.material.needsUpdate = true; art.visible = true;
+        try {                                           // the page takes on the colour of the picture
+          const c = document.createElement("canvas"); c.width = c.height = 8;
+          const g = c.getContext("2d"); g.drawImage(tex.image, 0, 0, 8, 8);
+          const d = g.getImageData(0, 0, 8, 8).data; let r = 0, gg = 0, b = 0;
+          for (let k = 0; k < d.length; k += 4) { r += d[k]; gg += d[k + 1]; b += d[k + 2]; }
+          const n = d.length / 4;
+          TINTS[i] = [r / n * 0.78 + 251 * 0.22, gg / n * 0.78 + 248 * 0.22, b / n * 0.78 + 240 * 0.22];
+        } catch (_) {}
+        kick();
+      });
+      const scrim = new T.Mesh(scrimGeo, new T.MeshBasicMaterial({ color: 0x3a1f1d, transparent: true, opacity: 0, depthWrite: false }));
+      scrim.position.z = CD / 2 + 0.003; scrim.renderOrder = 4; body.add(scrim);      // darkens tapes the further they sit from the middle
+      const sh = new T.Mesh(shadowGeo, shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.y = -CH / 2 - 0.012; sh.renderOrder = 1;
+      const hit = new T.Mesh(hitGeo, hitMat); hit.userData.i = i;
+      grp.add(sh, body, hit); ringG.add(grp);
+      hitBoxes.push(hit);
+      tapes.push({ dim: t.locked ? 0.1 : 0, group: grp, body, hubs: cass.hubs, scrim, sh, lift: 0, shakeAt: -1e9, p: 0, pv: 0, holdUntil: 0,
+        gm, mats: cass.mats, unl: t.locked ? 0 : 1, unlFrom: -1 });
+    });
+
+    /* what a tape looks like between locked (u = 0) and open (u = 1): the frost clears and the cassette takes its colours */
+    const LOOK = {
+      shell: [new T.Color("#2e2a28"), new T.Color("#554d48")], label: [new T.Color("#8d8680"), new T.Color("#8b0000")], trap: [new T.Color("#1f1c1b"), new T.Color("#2c2724")]
+    };
+    const mixN = (a, b, k) => a + (b - a) * k;
+    function applyLook(t, u) {
+      const k = u * u * (3 - 2 * u);
+      Object.keys(LOOK).forEach(n => t.mats[n].color.copy(LOOK[n][0]).lerp(LOOK[n][1], k));
+      if (t.gm !== GLASS.frosted && t.gm !== GLASS.clear) {
+        const h = t.gm.haze.uniforms;
+        h.uColor.value.set(mixN(0.68, 0.10, k), mixN(0.65, 0.11, k), mixN(0.66, 0.13, k));
+        h.uBase.value = mixN(0.10, 0.03, k); h.uEdge.value = mixN(0.32, 0.7, k);
+        t.gm.refl.envMapIntensity = mixN(0.15, 0.11, k);
+      }
+      t.dim = mixN(0.1, 0, k);
+    }
+
+    return { T, renderer, scene, camera, tiltG, ringG, applyLook, ray: new T.Raycaster(), ndc: new T.Vector2() };
+  }
+
+  try { GL = initGL(); } catch (e) { GL = null; }
+  if (!GL) { stage.classList.add("no-gl"); document.documentElement.classList.add("no-gl"); }
+
+  /* ================= state and animation ================= */
+  /* Coverflow: the tape in front faces you, the others fan out to both sides, turned toward the middle and stacked. */
+  const CX1 = 0.47, SX = 0.15, Z1 = 0.05, ZS = 0.09, THETA = 1.08;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const START = STAGE >= 2 ? STAGE - 1 : 0;        // the page opens on the newest tape
+  let P = reduced() ? START : (START >= 2 ? START - 2 : START + 2);   // scroll position in tapes: 0 is the first tape
+  let target = START, vel = 0;                         // vel in tapes per second
+  let dragging = false, raf = 0, cur = -1, lastNow = 0, pressIdx = -1, hoverIdx = -1;
+  const front = () => clamp(Math.round(dragging ? P : target), 0, N - 1);
+
+  function layout() {
+    if (!GL) return;
+    const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+    GL.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    GL.renderer.setSize(w, h, false);
+    /* back the camera off until the tape in the middle takes about half the width, or most of the height */
+    const asp = w / h, tf = Math.tan(12 * Math.PI / 180);
+    const D = Math.max(CW / (0.52 * asp), CH / 0.62) / (2 * tf);
+    GL.camera.aspect = asp;
+    GL.camera.position.set(0, 0.04, D);
+    GL.camera.far = D + 6;
+    GL.camera.lookAt(0, 0, 0);
+    GL.camera.updateProjectionMatrix();
+  }
+
+  let tintKey = "";
+  function paintTint() {
+    const i = clamp(Math.floor(P), 0, N - 1), j = Math.min(N - 1, i + 1), f = clamp(P - i, 0, 1);
+    const a = tintOf(i), b = tintOf(j);
+    const base = a.map((v, k) => v + (b[k] - v) * f);
+    const mix = (c, t, k) => c.map((v, n) => v + (t[n] - v) * k);
+    const css = c => `rgb(${c.map(Math.round).join(",")})`;
+    const key = css(base);
+    if (key === tintKey) return;
+    tintKey = key;
+    panel.style.setProperty("--tint", key);
+    panel.style.setProperty("--tint-pale", css(mix(base, [255, 255, 255], 0.55)));
+    panel.style.setProperty("--tint-deep", css(mix(base, [139, 0, 0], 0.4)));
+  }
+
+  const lockEl = $("lock"), lockBtn = $("lockBtn"), lockText = $("lockText"), labelsEl = $("tlabels");
+  let lockShown = -1, lockKey = "";
+  const labelEls = CONFIG.tapes.map(t => { const el = document.createElement("span"); el.textContent = t.title; labelsEl.appendChild(el); return el; });
+  const lv = GL ? new GL.T.Vector3() : null, labelW = [];
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { labelW.length = 0; kick(); });
+  const tapeState = t => !t.locked && !t.unlocking ? "open" : t.unlocking ? "unlocking" : t.pending ? "unlock" : "locked";
+  function lockUI(k, near) {                                     // wording, look and reachability of the lock in the middle
+    const t = CONFIG.tapes[k], st = tapeState(t), armed = st === "unlock" && near;
+    const key = k + st + armed;
+    if (key === lockKey) return;
+    lockKey = key;
+    lockText.textContent = st === "unlock" ? "Unlock" : st === "unlocking" ? "Unlocked" : "Locked";
+    lockEl.classList.toggle("armed", armed);
+    lockEl.classList.toggle("open", st === "unlocking");
+    lockBtn.tabIndex = armed ? 0 : -1;
+    lockEl.setAttribute("aria-hidden", armed ? "false" : "true");
+    if (armed) lockBtn.setAttribute("aria-label", `Unlock ${t.title}`); else lockBtn.removeAttribute("aria-label");
+  }
+
+  function render(now) {
+    paintTint();
+    if (!GL) return;
+    tapes.forEach((t, i) => {
+      const u = i - P, a = Math.abs(u), s = Math.sign(u);
+      const tt = Math.min(a, 1), e = tt * tt * (3 - 2 * tt);
+      const x = s * (a <= 1 ? CX1 * e : CX1 + (a - 1) * SX);
+      const z = -(a <= 1 ? Z1 * e : Z1 + (a - 1) * ZS);
+      t.group.position.set(x, t.lift, z);
+      t.group.rotation.y = -s * THETA * e;                      // left tapes turn right, right tapes turn left
+      const age = now - t.shakeAt, sx = age < 450 ? Math.sin(age / 450 * Math.PI * 6) * (1 - age / 450) * 0.07 : 0;
+      t.body.position.set(sx, 0, -0.07 * t.p);                  // pressed: pushes in and shrinks, then springs back past rest
+      t.body.scale.setScalar(1 - 0.09 * t.p);
+      t.scrim.material.opacity = Math.min(0.55, t.dim + 0.2 * a);
+      t.sh.scale.setScalar(clamp(1 - a * 0.7, 0.05, 1));
+      t.hubs.forEach((h, k) => { h.rotation.z = -P * 5 * (k % 2 ? -1 : 1) * (k < 2 ? 1 : -1); });
+    });
+    const k = clamp(Math.round(P), 0, tapes.length - 1), ck = CONFIG.tapes[k];
+    const lk = (ck.locked || ck.unlocking) ? clamp(1 - Math.abs(P - k) * 4, 0, 1) : 0;
+    if (lk !== lockShown) {                                      // the lock fades in once a locked tape sits in the middle
+      lockShown = lk;
+      lockEl.style.opacity = lk.toFixed(3);
+      lockEl.style.transform = `translate(-50%,-50%) scale(${(0.85 + 0.15 * lk).toFixed(3)})`;
+    }
+    lockUI(k, lk > 0.6);
+    /* each tape's name rides above it; only the middle tape and its neighbours get one, so they never pile up */
+    GL.camera.updateMatrixWorld();
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    tapes.forEach((t, i) => {
+      const a = Math.abs(i - P);
+      const o = a <= 1 ? 1 - 0.4 * a : clamp(0.6 - (a - 1) * 1.2, 0, 0.6);
+      const el = labelEls[i];
+      if (o <= 0.01) { if (el.style.opacity !== "0") el.style.opacity = "0"; return; }
+      lv.set(t.group.position.x, t.group.position.y + CH / 2, t.group.position.z).project(GL.camera);
+      if (!labelW[i]) labelW[i] = el.offsetWidth || 1;
+      const x = clamp((lv.x * 0.5 + 0.5) * sw, labelW[i] / 2 + 8, sw - labelW[i] / 2 - 8);   // a name never gets cut off at the edge
+      el.style.opacity = o.toFixed(2);
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${((-lv.y * 0.5 + 0.5) * sh).toFixed(1)}px,0) translate(-50%,-100%)`;
+    });
+    GL.renderer.render(GL.scene, GL.camera);
+  }
+
+  function sync() {
+    const i = front();
+    if (i === cur) return;
+    cur = i;
+    const t = CONFIG.tapes[i];
+    countEl.textContent = `${t.title}, tape ${i + 1} of ${N}`;
+    playBtn.textContent = t.locked ? (t.pending ? `Unlock ${t.title}` : `${t.title} [Locked]`) : `Play ${t.title}`;
+    playBtn.setAttribute("aria-disabled", t.locked && !t.pending ? "true" : "false");
+  }
+
+  function effects(now, dt) {
+    let busy = false;
+    tapes.forEach((t, i) => {
+      const goal = (i === cur && i === hoverIdx && !dragging && !reduced()) ? 0.04 : 0;
+      const d = goal - t.lift;
+      if (Math.abs(d) > 0.0004) { t.lift += d * 0.2; busy = true; } else t.lift = goal;
+      if (now - t.shakeAt < 450) busy = true;
+      if (t.unlFrom !== -1 && t.unl < 1) {                    // the frost clears and the colours come in
+        busy = true;
+        const u = clamp((now - t.unlFrom) / 900, 0, 1);
+        if (u !== t.unl) { t.unl = u; GL.applyLook(t, u); }
+        if (u >= 1) finishUnlock(i);
+      }
+      /* press: a spring, so letting go overshoots and wobbles */
+      const pg = ((i === pressIdx || now < t.holdUntil) && !reduced()) ? 1 : 0;
+      if (Math.abs(pg - t.p) > 0.002 || Math.abs(t.pv) > 0.002) {
+        t.pv += ((pg - t.p) * 300 - t.pv * 16) * dt; t.p += t.pv * dt; busy = true;
+      } else { t.p = pg; t.pv = 0; }
+    });
+    return busy;
+  }
+
+  function tick(now) {
+    raf = 0;
+    const dt = clamp((now - (lastNow || now - 16)) / 1000, 0.001, 0.05); lastNow = now;
+    let busy = dragging;
+    if (!dragging) {
+      const d = target - P;
+      if (Math.abs(d) < 0.002) P = target; else { P += d * (1 - Math.exp(-8 * dt)); busy = true; }
+    }
+    busy = effects(now, dt) || busy;
+    render(now);
+    sync();
+    if (busy) raf = requestAnimationFrame(tick); else lastNow = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+
+  function turnTo(i) {
+    target = clamp(Math.round(i), 0, N - 1); vel = 0;
+    if (reduced()) P = target;
+    kick();
+  }
+  const step = dir => turnTo(clamp(Math.round(dragging ? P : target), 0, N - 1) + dir);   // dir +1 brings the next tape to the middle
+  const goTo = i => turnTo(i);
+
+  /* messages, read out by screen readers only */
+  let hintTimer = 0;
+  function say(msg) {
+    hintEl.textContent = msg;
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => { hintEl.textContent = DEFAULT_HINT; }, 2800);
+  }
+
+  { const first = CONFIG.tapes.find(x => x.src && !x.locked); if (first) { vid.preload = "metadata"; vid.src = first.src; } }   // metadata only, so a tap can go fullscreen at once
+
+  /* ---- background music: plays all the time except while a tape's video is running ---- */
+  const MUSIC_VOL = 0.55;
+  let music = null, canFade = false, inVideo = false, musicWanted = false, fadeTimer = 0;
+  if (CONFIG.music) {
+    music = new Audio(CONFIG.music);
+    music.loop = true; music.preload = "auto";
+    music.volume = 0.5; canFade = music.volume === 0.5;            // iPhones keep the volume fixed, so no fading there
+  }
+  function musicSync() {
+    if (!music) return;
+    if (document.hidden) { clearInterval(fadeTimer); music.pause(); musicWanted = false; return; }   // a hidden tab goes quiet at once
+    const want = !inVideo;
+    if (want === musicWanted) return;
+    musicWanted = want;
+    clearInterval(fadeTimer);
+    if (want) {
+      if (canFade) music.volume = Math.min(music.volume, MUSIC_VOL);
+      const pl = music.play();
+      if (pl && pl.then) pl.then(unlockOff, () => {                      // not allowed yet: the next tap, key press or click tries again
+        musicWanted = false; clearInterval(fadeTimer); if (canFade) music.volume = 0; unlockOn();
+      });
+      else unlockOff();
+    }
+    if (!canFade || reduced()) { if (!want) music.pause(); else music.volume = canFade ? MUSIC_VOL : 1; return; }
+    fadeTimer = setInterval(() => {
+      const goal = want ? MUSIC_VOL : 0, d = goal - music.volume;
+      if (Math.abs(d) < 0.04) { music.volume = goal; clearInterval(fadeTimer); if (!want) music.pause(); }
+      else music.volume = clamp(music.volume + Math.sign(d) * 0.04, 0, 1);
+    }, 45);
+  }
+  const UNLOCK = ["pointerdown", "pointerup", "click", "touchend", "keydown"];
+  function unlockOn() { UNLOCK.forEach(n => document.addEventListener(n, musicSync, true)); }
+  function unlockOff() { UNLOCK.forEach(n => document.removeEventListener(n, musicSync, true)); }
+  if (music) {
+    if (canFade) music.volume = 0;
+    unlockOn();                                                           // browsers only start sound after a touch or key press
+    document.addEventListener("visibilitychange", musicSync);
+    musicSync();
+  }
+
+  /* open a tape */
+  function activate(i, viaKey) {
+    const t = CONFIG.tapes[i];
+    if (t.unlocking) return;
+    if (t.locked) {
+      if (t.pending && (viaKey || !GL)) { unlockTape(i); return; }       // keys and the no-3D buttons unlock straight away
+      if (tapes[i] && !reduced()) tapes[i].shakeAt = performance.now();
+      say(t.pending ? `${t.title} is locked. Press the lock to unlock it` : `${t.title} is still locked`);
+      kick();
+      return;
+    }
+    openPlayer(i);
+  }
+
+  /* pressing the lock: the shackle swings open, then the tape's frost clears */
+  function unlockTape(i) {
+    const t = CONFIG.tapes[i];
+    if (!t.pending || !t.locked || t.unlocking) return;
+    t.unlocking = true;
+    try { if (navigator.vibrate) navigator.vibrate(16); } catch (_) { /* no haptics */ }
+    say(`${t.title} unlocked`);
+    if (GL && tapes[i]) { tapes[i].unlFrom = performance.now() + (reduced() ? 0 : 320); lockKey = ""; lockUI(i, true); }
+    else finishUnlock(i);
+    kick();
+  }
+  function finishUnlock(i) {
+    const t = CONFIG.tapes[i];
+    t.unlocking = false; t.locked = false;
+    if (tapes[i]) { tapes[i].unlFrom = -1; tapes[i].unl = 1; }
+    try { localStorage.setItem(KEY, "1"); } catch (_) { /* fine: it just won't be remembered */ }
+    lockEl.classList.add("fade"); setTimeout(() => lockEl.classList.remove("fade"), 700);
+    cur = -1; lockKey = "";
+    sync(); kick();
+  }
+  lockBtn.addEventListener("pointerdown", e => e.stopPropagation());     // the press belongs to the lock, not to the dragging stage
+  lockBtn.addEventListener("click", () => unlockTape(front()));
+
+  /* where the window springs from: the centre of the pressed tape, measured from the centre of the panel */
+  function popOrigin(i) {
+    let dx = 0, dy = 0;
+    if (GL && tapes[i]) {
+      GL.scene.updateMatrixWorld(true);
+      const v = new GL.T.Vector3(); tapes[i].group.getWorldPosition(v); v.project(GL.camera);
+      const sr = canvas.getBoundingClientRect(), pr = player.getBoundingClientRect();
+      dx = sr.left + (v.x * 0.5 + 0.5) * sr.width - (pr.left + pr.width / 2);
+      dy = sr.top + (-v.y * 0.5 + 0.5) * sr.height - (pr.top + pr.height / 2);
+    }
+    card.style.setProperty("--dx", dx.toFixed(1) + "px");
+    card.style.setProperty("--dy", dy.toFixed(1) + "px");
+  }
+
+  /* the focus ring is for keyboard users only: a touch or click never leaves a ring behind on the close button */
+  let usingKeys = false;
+  document.addEventListener("keydown", () => { usingKeys = true; }, true);
+  ["pointerdown", "touchstart", "mousedown"].forEach(n => document.addEventListener(n, () => { usingKeys = false; }, true));
+
+  let lastFocus = null, openIdx = 0, closing = false;
+  function openPlayer(i) {
+    const t = CONFIG.tapes[i];
+    openIdx = i; closing = false;
+    lastFocus = document.activeElement;
+    ptitle.textContent = t.title;
+    nsTitle.textContent = t.title;
+    captionEl.textContent = t.caption || "";
+    captionEl.hidden = !t.caption;
+    card.style.setProperty("--ar", "1.7778");
+    nsMsg.innerHTML = "<b>Coming soon</b>";
+    if (t.src) {
+      screenEl.classList.remove("empty");
+      vid.hidden = false;
+      if (vid.getAttribute("src") !== t.src) vid.src = t.src;
+    } else {
+      screenEl.classList.add("empty");
+      vid.hidden = true;
+      vid.removeAttribute("src");
+    }
+    player.hidden = false;
+    inVideo = !!t.src; musicSync();                  // the music steps aside while a video plays
+    popOrigin(i);
+    card.classList.remove("in", "out");
+    void card.offsetWidth;                         // restart the animation
+    card.classList.add("in");
+    bgwrap.inert = true;
+    (usingKeys ? closeBtn : card).focus({ preventScroll: true });
+    if (t.src) { const p = vid.play(); if (p && p.catch) p.catch(() => {}); }   // plays inside the popup; full screen is the person's choice
+  }
+  function finishClose() {
+    if (!closing) return;
+    closing = false;
+    card.removeEventListener("animationend", finishClose);
+    player.hidden = true;
+    card.classList.remove("in", "out");
+    bgwrap.inert = false;
+    if (usingKeys && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    kick();
+  }
+  function closePlayer() {
+    if (player.hidden || closing) return;
+    vid.pause();
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { /* already out */ }
+    inVideo = false; musicSync();
+    closing = true;
+    if (reduced()) { finishClose(); return; }
+    popOrigin(openIdx);
+    card.classList.remove("in");
+    card.classList.add("out");
+    card.addEventListener("animationend", finishClose);
+    setTimeout(finishClose, 450);
+  }
+  vid.addEventListener("loadedmetadata", () => {
+    if (vid.videoWidth && vid.videoHeight) card.style.setProperty("--ar", String(vid.videoWidth / vid.videoHeight));
+  });
+  vid.addEventListener("error", () => {
+    vid.hidden = true;
+    screenEl.classList.add("empty");
+    nsMsg.textContent = "This video could not be loaded.";
+  });
+  closeBtn.addEventListener("click", closePlayer);
+
+  /* picking a tape with the pointer */
+  function pick(e) {
+    if (!GL) return -1;
+    const r = canvas.getBoundingClientRect();
+    GL.ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    GL.ray.setFromCamera(GL.ndc, GL.camera);
+    GL.scene.updateMatrixWorld(true);
+    const hit = GL.ray.intersectObjects(hitBoxes, false)[0];
+    return hit ? hit.object.userData.i : -1;
+  }
+
+  /* drag sideways to scroll, release to settle on the nearest tape; a tap on a side tape brings it to the middle, a tap on the middle one opens it */
+  const unitPx = () => clamp(stage.clientWidth * 0.45, 150, 320);   // pixels of dragging per tape: higher is calmer
+  let lx = 0, lastT = 0, moved = 0, downIdx = -1, startIdx = 0;
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragging = true; moved = 0; vel = 0;
+    lx = e.clientX; lastT = performance.now(); downIdx = pick(e); startIdx = clamp(Math.round(P), 0, N - 1);
+    pressIdx = downIdx;
+    if (downIdx >= 0) tapes[downIdx].holdUntil = lastT + 110;
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+    stage.classList.add("dragging");
+    kick();
+  });
+  stage.addEventListener("pointermove", e => {
+    if (!dragging) {
+      const i = pick(e);
+      if (i !== hoverIdx) { hoverIdx = i; stage.style.cursor = i >= 0 ? "pointer" : ""; kick(); }
+      return;
+    }
+    const dx = e.clientX - lx; lx = e.clientX;
+    moved += Math.abs(dx);
+    if (moved > 6) pressIdx = -1;                    // it is a drag now, not a press
+    let dP = -dx / unitPx();
+    if ((P <= 0 && dP < 0) || (P >= N - 1 && dP > 0)) dP *= 0.35;   // gives a little at either end
+    P += dP;
+    const now = performance.now(), dts = Math.max(0.001, (now - lastT) / 1000); lastT = now;
+    vel = vel * 0.6 + (dP / dts) * 0.4;
+  });
+  stage.addEventListener("pointerleave", () => { hoverIdx = -1; stage.style.cursor = ""; kick(); });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false; pressIdx = -1;
+    stage.classList.remove("dragging");
+    if (moved < 6) {
+      turnTo(P);
+      if (downIdx >= 0) {
+        if (downIdx === front()) activate(downIdx); else goTo(downIdx);
+      }
+    } else {
+      const idle = performance.now() - lastT > 90;
+      const flick = idle ? 0 : clamp(vel, -9, 9) * 0.08;                          // a flick only nudges, and one swipe never passes more than one tape
+      turnTo(clamp(Math.round(P + flick), startIdx - 1, startIdx + 1));
+    }
+    downIdx = -1;
+    kick();
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  /* buttons (only shown without 3D) and keys */
+  backBtn.addEventListener("click", () => step(-1));
+  nextBtn.addEventListener("click", () => step(1));
+  playBtn.addEventListener("click", () => activate(cur));
+  document.addEventListener("keydown", e => {
+    if (!player.hidden) { if (e.key === "Escape") closePlayer(); return; }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    else if ((e.key === "Enter" || e.key === " ") && e.target === stage) { e.preventDefault(); activate(front(), true); }
+  });
+
+  /* start */
+  layout();
+  sync();
+  render(performance.now());
+  kick();
+  const onSize = () => { labelW.length = 0; layout(); render(performance.now()); };
+  if ("ResizeObserver" in window) new ResizeObserver(onSize).observe(stage);
+  else addEventListener("resize", onSize);
+})();
+</script>
+</body>
+</html>
